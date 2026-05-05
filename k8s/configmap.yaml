@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: microservices
+data:
+  BACKEND_URL: "http://backend-service:5001"
+  DB_HOST: "postgres-service"
+  DB_NAME: "appdb"
+  DB_PORT: "5432"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: microservices
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS users (
+        id    SERIAL PRIMARY KEY,
+        name  VARCHAR(100) NOT NULL,
+        email VARCHAR(150) UNIQUE NOT NULL,
+        role  VARCHAR(50)  DEFAULT 'user'
+    );
+    INSERT INTO users (name, email, role) VALUES
+        ('Praneeth Reddy', 'praneeth@example.com', 'admin'),
+        ('Demo User', 'demo@example.com', 'user')
+    ON CONFLICT (email) DO NOTHING;

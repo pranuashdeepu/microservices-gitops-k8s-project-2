@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Microservices Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 2rem; color: #333; }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { color: #1a1a2e; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 4px;
+             background: #e0f2fe; color: #0369a1; font-size: 0.8rem; margin: 4px; }
+    .card { background: #fff; border-radius: 8px; padding: 1.5rem;
+            margin: 1rem 0; border: 1px solid #e0e0e0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #eee; }
+    th { background: #f8f9fa; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Microservices Demo</h1>
+    <p>
+      <span class="badge">Frontend: Flask</span>
+      <span class="badge">Backend: Flask API</span>
+      <span class="badge">DB: PostgreSQL</span>
+      <span class="badge">Orchestration: Kubernetes</span>
+      <span class="badge">GitOps: Argo CD</span>
+    </p>
+    <div class="card">
+      <h2>Users from Backend API</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+        <tbody id="users"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    fetch('/api/users')
+      .then(r => r.json())
+      .then(data => {
+        const rows = data.users.map(u =>
+          `<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td><td>${u.role}</td></tr>`
+        ).join('');
+        document.getElementById('users').innerHTML = rows;
+      })
+      .catch(() => {
+        document.getElementById('users').innerHTML =
+          '<tr><td colspan="4" style="color:red">Backend unavailable</td></tr>';
+      });
+  </script>
+</body>
+</html>
